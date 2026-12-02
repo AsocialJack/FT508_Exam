@@ -45,6 +45,9 @@ if (tick++ == 250   )
 
 // ADC.start(0); // pot
 ADC.start(2); // sensor
+
+// Start humidity
+// start ADC
 }}
 
 int main(){
