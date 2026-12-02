@@ -19,3 +19,8 @@ If you clone it from GITHUB, the folder will automatically be added, and the fol
 
 ## P2 diagram - external additions
 ![P2_Diagram](P2_Diagram.png)
+
+# Warnings
+If you try to pull this repo while already in a folder containing a `.git` folder, meaning a folder that is already a repo, you will run into some difficulties.
+
+So since we should be done with getting new files from our professors feel free to delete the hidden `.git` folder from the cloned `ATMEGA32A` folder, which where cloned from a already existing repo created by our professor.
