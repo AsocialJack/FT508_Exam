@@ -17,38 +17,7 @@ volatile bool adc_comp = false;
 #include "DHT11tasks.hpp"
 #include "LM35_temperature_sensor.hpp"
 #include "HC-SR04_ultrasonic_sensor.hpp"
-
-
-void ADC_comp(uint16_t milli)
-{
-    // ADC_flag = ADC.read(0);   // Reads potentiometer
-    // ad = 2;
-    // ADC.start(ad);          // Changes port and starts reading sensor
-    
-    // milli = ADC.readMillivolts(2);   // reads sensor
-    uint16_t Milli = milli * 5000 / 1024;
-
-    Mv = Milli / 10;
-    mv = Milli % 10;
-
-    adc_comp = true;
-    // ADC.start(2);
-}
-
-void Timer2_OF()
-{
-    // tick++;
-if (tick++ == 250   )
-{
-    tick = 0;
-    time = true;
-
-// ADC.start(0); // pot
-ADC.start(2); // sensor
-
-// Start humidity
-// start ADC
-}}
+#include "Interupt.hpp"
 
 int main(){
 GPIO.setDirection(PORTA, PA6, OUTPUT);
@@ -62,16 +31,13 @@ UART.begin(9600); // Baud rate for Serial Monitor
 
 Timer2.begin(TIMER_NORMAL, 128); 
 Timer2.onOverflow(Timer2_OF);
-// Timer2.setCompare(250);
-// Timer2.onCompareMatch(Timer2_OF);
 Timer1.begin(TIMER_CTC, 8);
 Timer0.begin(TIMER_CTC, 8);
 
-UART.println("Iam alive.");
+// UART.println("Iam alive.");
 
 ADC.enable();
 ADC.onComplete(ADC_comp);
-// ADC.start(2);
 
 _delay_ms(1000);
 
@@ -93,8 +59,6 @@ while (true)
         UART.println(te);
     }
 
-    
-    
     if (HC_SR())
     {
         UART.print("HC_SR: \n \tTotal distance: ");
@@ -115,4 +79,4 @@ while (true)
 return 0;
 }
 
-// make SRC=Exam/main.cpp
+// make SRC=FT508_Exam/main.cpp
