@@ -4,18 +4,16 @@
 #include "../drivers/adc/adc.hpp"
 #include "../drivers/timer/timer.hpp"
 
-volatile uint16_t ADC_result;
 volatile uint8_t ADC_flag;
 volatile uint8_t Hu, hu, Te, te;
 volatile uint16_t Mv, mv;
+volatile uint32_t pot;
 volatile float distance;
 volatile bool time = false;
 static uint16_t tick = 0;
-// volatile uint8_t ad;
 volatile bool adc_comp = false;
 
 #include "DHT11tasks.hpp"
-#include "LM35_temperature_sensor.hpp"
 #include "HC-SR04_ultrasonic_sensor.hpp"
 #include "Interupt.hpp"
 
@@ -34,8 +32,6 @@ Timer2.onOverflow(Timer2_OF);
 Timer1.begin(TIMER_CTC, 8);
 Timer0.begin(TIMER_CTC, 8);
 
-// UART.println("Iam alive.");
-
 ADC.enable();
 ADC.onComplete(ADC_comp);
 
@@ -43,7 +39,6 @@ _delay_ms(1000);
 
 while (true)
 {
-    // ad = 0; 
     if (time){
     time = false;
     
@@ -73,8 +68,9 @@ while (true)
         UART.print(mv); 
         UART.println(" C"); // Just prints temp units
         UART.print("Potentiometer:\n \tPot = ");
-        UART.println(ADC_flag);
-        adc_comp = false;  }   
+        UART.print(pot); UART.println(" mV");
+        adc_comp = false;
+    }   
 }
 return 0;
 }
